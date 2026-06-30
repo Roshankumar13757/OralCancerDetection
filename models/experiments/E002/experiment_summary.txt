@@ -1,0 +1,115 @@
+======================================================================
+ORAL CANCER CLASSIFICATION PROJECT
+======================================================================
+
+Experiment ID      : E002
+Experiment Name    : Extended Fine-Tuning
+Experiment Date    : 30 June 2026
+Model              : EfficientNetB0
+Notebook           : 03_Fine_Tuning.ipynb
+
+======================================================================
+OBJECTIVE
+======================================================================
+
+Evaluate whether unfreezing additional EfficientNet backbone layers
+improves feature learning and increases validation performance.
+
+Hypothesis:
+Increasing the number of trainable layers from layer 200 to layer 150
+will improve class discrimination and increase validation accuracy.
+
+======================================================================
+CHANGES IMPLEMENTED
+======================================================================
+
+Previous Fine-Tune Layer : 200
+Current Fine-Tune Layer  : 150
+
+Learning Rate            : 1e-5
+Optimizer                : Adam
+Loss Function            : SparseCategoricalCrossentropy
+Data Augmentation        : Unchanged
+Batch Size               : 32
+Training Epochs          : 20
+Early Stopping           : Enabled
+Reduce LR on Plateau     : Enabled
+
+======================================================================
+TRAINING SUMMARY
+======================================================================
+
+Best Epoch              : 6
+Training Completed      : 11 Epochs
+Best Validation Loss    : 1.7276
+Best Validation Accuracy: 36.17%
+
+Model restored from the best validation loss checkpoint after
+EarlyStopping.
+
+======================================================================
+MODEL DIAGNOSIS (Notebook 04)
+======================================================================
+
+Validation Images       : 1435
+Correct Predictions     : 351
+Incorrect Predictions   : 1084
+Validation Accuracy     : 24.46%
+
+Average Confidence      : 0.9362
+Median Confidence       : 0.9978
+
+Best Recognized Class   : OSMF (56.05%)
+Worst Recognized Class  : Normal (0.00%)
+
+Observed Prediction Bias:
+- OSMF
+- OSCC
+
+======================================================================
+KEY OBSERVATIONS
+======================================================================
+
+1. Increasing the number of trainable layers did not improve the
+   overall validation accuracy.
+
+2. The model remained highly confident even when making incorrect
+   predictions.
+
+3. Class discrimination remains poor for Benign, Normal,
+   Leukoplakia and Erythroplakia.
+
+4. OSMF and OSCC continue to dominate the predictions.
+
+5. The training strategy successfully fine-tuned the backbone,
+   but the learned decision boundaries remain weak for several classes.
+
+======================================================================
+CONCLUSION
+======================================================================
+
+The hypothesis was not supported.
+
+Increasing the number of trainable EfficientNet layers from 200 to
+150 alone was insufficient to improve the model's overall
+classification performance.
+
+The next experiment should focus on improving the learning objective
+rather than further modifying the network architecture.
+
+======================================================================
+NEXT EXPERIMENT
+======================================================================
+
+Experiment ID : E003
+
+Objective:
+Investigate the effect of class-weighted training on improving
+per-class learning, reducing prediction bias, and increasing recall
+for poorly recognized disease classes while keeping the network
+architecture unchanged.
+
+Status:
+Ready for implementation.
+
+======================================================================

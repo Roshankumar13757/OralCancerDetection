@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+models/checkpoints/
+models/best_model/
+models/final_model/
+
+logs/
+outputs/
+
+dataset/
+
+.vscode/
